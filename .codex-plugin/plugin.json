@@ -1,6 +1,6 @@
 {
   "name": "verify-mcp",
-  "version": "0.16.12",
+  "version": "0.16.13",
   "description": "MCP server wrapping danielsimonjr/verify (veriharness).",
   "skills": "./skills/",
   "mcpServers": "./mcp.json"

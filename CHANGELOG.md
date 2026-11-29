@@ -6,6 +6,11 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+
+## [0.16.13] - 2026-11-29
+
+### Security
+- zod moves from 4.2.0 to 4.6.6 (high advisory: versions below 4.6.6). The bundle is rebuilt, so the shipped server carries the fixed zod.
 ## [0.16.12] - 2026-10-12
 
 ### Changed
