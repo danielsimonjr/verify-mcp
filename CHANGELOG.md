@@ -6,6 +6,10 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- **Lockfile refresh clears the critical `cross-spawn` advisory (GHSA-ghv9-86vm-4v8m).** `cross-spawn` moves from 7.0.6 to 7.1.0 inside the range that `@modelcontextprotocol/client` already allows. The same update moves `fast-uri`, `fast-xml-parser` and two small helpers to patched releases. The bundle is unchanged.
+
 
 ## [0.16.13] - 2026-11-29
 
