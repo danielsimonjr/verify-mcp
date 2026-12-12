@@ -8,6 +8,10 @@ All notable changes to this project are recorded here. The format follows
 
 ### Security
 
+- Scoped overrides clear the open `bun audit` advisories that come through `@danielsimonjr/verify` > exceljs: `unzipper` ^0.12.5 (GHSA-2756-j7rr-9464), `uuid` ^11.1.1 and `glob` ^14.0.6 under `archiver-utils`. The renderers call `xlsx.load`, which reads with JSZip; unzipper and archiver serve only the streaming reader and writer. An in-range refresh clears cross-spawn.
+
+### Security
+
 - **Lockfile refresh clears the critical `cross-spawn` advisory (GHSA-ghv9-86vm-4v8m).** `cross-spawn` moves from 7.0.6 to 7.1.0 inside the range that `@modelcontextprotocol/client` already allows. The same update moves `fast-uri`, `fast-xml-parser` and two small helpers to patched releases. The bundle is unchanged.
 
 
