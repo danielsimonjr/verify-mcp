@@ -6,6 +6,10 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`renovate.json`: self-hosted Renovate config for dev dependencies only.** Renovate opens dependency-update pull requests for the bun-managed root, which Dependabot cannot update. This repository commits a build bundle that Renovate cannot rebuild, so runtime, optional and peer dependencies and the lock file stay with a human: those dependency types are disabled and lock file maintenance is off. The bundler and the dev dependencies that the source imports (`ajv`, `ajv-formats`) are also left to a human. A security alert on a runtime dependency opens no pull request. The config sets no day or hour limit: the start time of the Renovate run is the only schedule. At most one pull request is open, and at most one new pull request opens per hour. Non-major `devDependencies` updates form one group. The `github-actions` manager is off (Dependabot owns it), and `engines` and `packageManager` are never bumped.
+
 ### Security
 
 - Scoped overrides clear the open `bun audit` advisories that come through `@danielsimonjr/verify` > exceljs: `unzipper` ^0.12.5 (GHSA-2756-j7rr-9464), `uuid` ^11.1.1 and `glob` ^14.0.6 under `archiver-utils`. The renderers call `xlsx.load`, which reads with JSZip; unzipper and archiver serve only the streaming reader and writer. An in-range refresh clears cross-spawn.
